@@ -44,9 +44,11 @@ router.get('/', async (req, res) => {
     const limit = parseInt(req.query.limit) || 10
     const pool = getPool()
 
-    const [rows] = await pool.execute(
-      'SELECT id, player_name, score, created_at FROM scores ORDER BY score DESC LIMIT ?',
-      [limit]
+    const [rows] = await pool.query(
+      `SELECT id, player_name, score, created_at 
+       FROM scores 
+       ORDER BY score DESC 
+       LIMIT ${limit}`
     )
 
     res.json(rows)
